@@ -5,6 +5,8 @@ description: Turns a paid ads test into a decision using hypothesis, setup, date
 
 # Experiment Readout - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user needs to decide what a test means.

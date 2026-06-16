@@ -5,6 +5,8 @@ description: Builds a Google Ads and Meta Ads budget reallocation plan using per
 
 # Cross-Channel Budget Reallocation - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user needs a budget decision across paid channels.

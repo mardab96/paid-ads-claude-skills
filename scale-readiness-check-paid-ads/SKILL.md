@@ -5,6 +5,8 @@ description: Checks if a paid ads account is ready for more budget using convers
 
 # Scale Readiness Check - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user wants to increase budget or decide if scaling is safe.

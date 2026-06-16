@@ -5,6 +5,8 @@ description: Reviews Google Ads Performance Max campaigns for control, search in
 
 # Performance Max Control Review - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user needs a focused PMax diagnosis inside a broader paid ads review.

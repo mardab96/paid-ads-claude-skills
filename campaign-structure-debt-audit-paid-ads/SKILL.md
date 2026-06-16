@@ -5,6 +5,8 @@ description: Audits paid ads account structure across Google Ads and Meta Ads to
 
 # Campaign Structure Debt Audit - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user suspects the account structure is hurting performance or making decisions slow.

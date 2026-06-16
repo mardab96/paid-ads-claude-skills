@@ -5,6 +5,8 @@ description: Checks whether paid ads, landing pages, lead forms, emails, and sal
 
 # Offer and Message Match Audit - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user wants to know whether the funnel sells one clear promise.

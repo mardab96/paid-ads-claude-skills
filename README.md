@@ -99,6 +99,33 @@ By default these skills do not:
 
 Use them to structure diagnosis and prepare approval-ready recommendations.
 
+## Source-backed quality gates
+
+The pack is built around a few paid ads rules that should not be softened:
+
+- **Conversion setup comes before bid strategy changes.** Google Ads requires conversion tracking before Target CPA bidding, and conversion settings affect what automated bidding can optimize toward.
+- **Google Ads and GA4 numbers can differ even when setup is correct.** Date of transaction, counting method, conversion columns, invalid click filtering, cookie windows, and import delays can all create differences.
+- **Ad-to-page match matters.** Google's Search ads guidance explicitly recommends matching ad promotions and products to the landing page.
+- **Server-side tagging is not magic.** It can improve performance and security, but it introduces infrastructure, domain, redundancy, cost, consent, and routing questions.
+- **Native commerce integrations can own conversion measurement.** Shopify's Google & YouTube app can map store events to Google Ads destinations, so a GTM-only audit is incomplete.
+- **Skills should be concise and procedural.** Claude Code docs recommend keeping skill bodies focused, using descriptions for triggering, and moving shared material into supporting files.
+
+## Quality checks
+
+Run the validator before publishing or pushing changes:
+
+```bash
+node scripts/validate-skills.mjs
+```
+
+It checks:
+
+- 20 `SKILL.md` files exist
+- each skill has frontmatter
+- each skill has a useful description
+- each skill contains the required operating sections
+- no non-ASCII dash characters slipped into skill files
+
 ## Output standard
 
 Every useful output should separate evidence from hypothesis and end with a decision summary.
@@ -125,6 +152,8 @@ Hard rule: if the skill lacks evidence, it must mark the finding as `hypothesis`
 
 - Copy-paste prompts: [`examples/copy-paste-prompts.md`](examples/copy-paste-prompts.md)
 - Output standard: [`references/output-standard.md`](references/output-standard.md)
+- Skill design principles: [`references/skill-design-principles.md`](references/skill-design-principles.md)
+- Paid ads principles: [`references/paid-ads-principles.md`](references/paid-ads-principles.md)
 
 ## License and attribution
 

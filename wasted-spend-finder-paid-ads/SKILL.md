@@ -5,6 +5,8 @@ description: Finds paid ads spend that is unlikely to create business value acro
 
 # Wasted Spend Finder - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user wants to find where money is leaking.

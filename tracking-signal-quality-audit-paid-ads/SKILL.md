@@ -5,6 +5,8 @@ description: Audits paid ads tracking and signal quality across Google Ads, Meta
 
 # Tracking and Signal Quality Audit - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user needs to know whether ad platforms are receiving the right conversion signal.
@@ -20,6 +22,8 @@ Ask for any available source:
 - Pixel and CAPI status.
 - CRM or offline conversion imports.
 - Shopify, WooCommerce, HubSpot, CallRail, or other native integration notes.
+- Auto-tagging, GCLID, GBRAID, WBRAID, UTM, redirect, or tracking template notes.
+- Consent mode, enhanced conversions, server-side tagging, or custom domain notes.
 - Business conversion hierarchy.
 
 ## Analysis workflow
@@ -29,7 +33,10 @@ Ask for any available source:
 3. Check primary optimization event fit.
 4. Check duplication risk across tags, imports, server events, and native apps.
 5. Check missing deeper outcomes such as qualified lead, purchase value, call quality, or closed won.
-6. Decide if the account is ready for bidding or budget changes.
+6. Check whether click IDs and UTMs survive redirects, templates, cookie banners, and landing page changes.
+7. Check data delays and attribution differences before calling a platform mismatch an error.
+8. If server-side tagging is used, check ownership, custom domain, consent handling, and redundancy.
+9. Decide if the account is ready for bidding or budget changes.
 
 ## Output format
 

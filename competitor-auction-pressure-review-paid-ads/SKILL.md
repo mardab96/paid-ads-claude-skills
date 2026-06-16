@@ -5,6 +5,8 @@ description: Reviews paid ads performance for signs of competitor pressure, auct
 
 # Competitor and Auction Pressure Review - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user suspects outside market pressure.

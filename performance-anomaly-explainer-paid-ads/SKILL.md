@@ -5,6 +5,8 @@ description: Explains paid ads performance spikes and drops using baseline compa
 
 # Performance Anomaly Explainer - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user asks why performance changed.

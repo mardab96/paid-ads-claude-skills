@@ -5,6 +5,8 @@ description: Reviews Meta Ads, Google Ads, and landing page creative signals to 
 
 # Creative Fatigue and Angle Review - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user asks if creative is the problem.
@@ -22,8 +24,10 @@ The user asks if creative is the problem.
 1. Group ads by creative concept and offer angle.
 2. Compare performance across 7, 14, 30, and 60 day windows if available.
 3. Separate creative fatigue from offer, traffic, tracking, and auction issues.
-4. Classify concepts as winner, tired winner, watchlist, replace, or insufficient data.
-5. Suggest replacement angles tied to evidence.
+4. Compare ad-level signals with ad set, ad group, campaign, and blended funnel results.
+5. Check whether the landing page repeats the ad promise, promotion, and CTA.
+6. Classify concepts as winner, tired winner, watchlist, replace, or insufficient data.
+7. Suggest replacement angles tied to evidence.
 
 ## Output format
 

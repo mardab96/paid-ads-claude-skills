@@ -5,6 +5,8 @@ description: Reviews Google Ads search terms and intent quality to build a negat
 
 # Search Terms and Intent Hygiene - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user wants to clean search intent.

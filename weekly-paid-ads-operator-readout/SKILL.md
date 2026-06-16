@@ -5,6 +5,8 @@ description: Produces a weekly paid ads operator update across Google Ads, Meta 
 
 # Weekly Paid Ads Operator Readout
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user needs a weekly paid ads update.

@@ -5,6 +5,8 @@ description: Connects paid ads platform leads to CRM, sales, call, or qualificat
 
 # Lead Quality Feedback Loop - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user needs to understand lead quality from paid ads.

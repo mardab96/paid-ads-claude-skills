@@ -5,6 +5,8 @@ description: Reviews Meta Advantage+ campaigns for role, creative mix, audience 
 
 # Advantage Plus Control Review - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user needs to diagnose Advantage+ without treating automation as the default problem.

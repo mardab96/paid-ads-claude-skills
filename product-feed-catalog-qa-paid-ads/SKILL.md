@@ -5,6 +5,8 @@ description: Reviews product feed, catalog, and merchant diagnostics for paid ad
 
 # Product Feed and Catalog QA - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user runs ecommerce paid ads and suspects feed or catalog issues.

@@ -5,6 +5,8 @@ description: Mines paid ads comments, replies, DMs, reviews, and sales objection
 
 # Comment and Objection Miner - Paid Ads
 
+When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+
 ## Use this skill when
 
 The user wants to turn comments or objections into better paid ads.
