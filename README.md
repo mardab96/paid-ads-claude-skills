@@ -1,0 +1,133 @@
+# Paid Ads Operator Claude Skills
+
+A pack of 20 practical Claude Skills for paid ads operators, founders, and lean growth teams working across Google Ads, Meta Ads, landing pages, tracking, and weekly performance decisions.
+
+This package builds on the earlier Google Ads and Meta Ads skill packs, but the job is different. Those packs are platform-specific. This one is built for the recurring cross-platform questions that usually decide whether paid traffic is working:
+
+- where the budget is leaking
+- whether the account has enough clean signal
+- whether the issue is campaign, creative, offer, landing page, tracking, or lead quality
+- what to change, hold, test, or escalate
+- what a human needs to approve before anything touches spend
+
+Every skill is a self-contained `SKILL.md` with triggers, required inputs, analysis workflow, output format, and guardrails. They work from exports, screenshots, URLs, reports, notes, and pasted customer or sales feedback. Live platform access is optional.
+
+## What's inside
+
+| # | Skill | Folder | Purpose |
+|---|---|---|---|
+| 1 | Paid Ads Account Triage | `paid-ads-account-triage` | Find the biggest performance issue before going deep into one platform |
+| 2 | Cross-Channel Budget Reallocation | `cross-channel-budget-reallocation-paid-ads` | Decide where to add, hold, reduce, or pause spend across Google and Meta |
+| 3 | Campaign Structure Debt Audit | `campaign-structure-debt-audit-paid-ads` | Spot fragmentation, duplication, stale campaigns, and mixed intent |
+| 4 | Wasted Spend Finder | `wasted-spend-finder-paid-ads` | Find spend that does not create the business result you care about |
+| 5 | Search Terms and Intent Hygiene | `search-terms-intent-hygiene-paid-ads` | Build a negative keyword and intent cleanup plan for search traffic |
+| 6 | Creative Fatigue and Angle Review | `creative-fatigue-angle-review-paid-ads` | Separate tired creative from weak offers, poor traffic, or tracking noise |
+| 7 | Landing Page Conversion Review | `landing-page-conversion-review-paid-ads` | Review landing pages for paid traffic clarity, trust, offer match, and friction |
+| 8 | Offer and Message Match Audit | `offer-message-match-audit-paid-ads` | Check if ads, landing pages, and sales follow-up are selling the same promise |
+| 9 | Tracking and Signal Quality Audit | `tracking-signal-quality-audit-paid-ads` | Review conversion events, Pixel/CAPI, GA4/GTM, and optimization event fit |
+| 10 | Lead Quality Feedback Loop | `lead-quality-feedback-loop-paid-ads` | Connect platform leads to CRM or sales quality feedback |
+| 11 | Performance Anomaly Explainer | `performance-anomaly-explainer-paid-ads` | Explain spikes and drops without overreacting to normal variance |
+| 12 | Bidding and Learning Sanity Check | `bidding-learning-sanity-check-paid-ads` | Check whether bid strategy and learning status match volume, budget, and signal quality |
+| 13 | Performance Max Control Review | `performance-max-control-review-paid-ads` | Diagnose PMax without turning the whole pack into a PMax-only asset |
+| 14 | Advantage Plus Control Review | `advantage-plus-control-review-paid-ads` | Diagnose Advantage+ without blaming automation by default |
+| 15 | Product Feed and Catalog QA | `product-feed-catalog-qa-paid-ads` | Find feed and catalog issues before Shopping or catalog ads take the blame |
+| 16 | Comment and Objection Miner | `comment-objection-miner-paid-ads` | Turn comments, replies, and objections into ad, landing page, and FAQ improvements |
+| 17 | Competitor and Auction Pressure Review | `competitor-auction-pressure-review-paid-ads` | Check if worsening performance is driven by auction pressure or weak execution |
+| 18 | Experiment Readout | `experiment-readout-paid-ads` | Turn a paid ads test into a decision: scale, iterate, hold, or stop |
+| 19 | Weekly Paid Ads Operator Readout | `weekly-paid-ads-operator-readout` | Produce a short weekly update with facts, hypotheses, next actions, and approvals |
+| 20 | Scale Readiness Check | `scale-readiness-check-paid-ads` | Decide if the account is ready for more budget or needs fixes first |
+
+## Quick start packs
+
+| Situation | Skills to run | Decision you want |
+|---|---|---|
+| The account feels messy | Paid Ads Account Triage -> Campaign Structure Debt Audit -> Weekly Paid Ads Operator Readout | What matters this week and what can wait |
+| CPA rose last week | Performance Anomaly Explainer -> Tracking and Signal Quality Audit -> Creative Fatigue and Angle Review | Is this real performance decline, tracking noise, creative fatigue, or auction pressure |
+| Leads are cheap but bad | Lead Quality Feedback Loop -> Tracking and Signal Quality Audit -> Offer and Message Match Audit | Is the platform optimizing for the wrong signal or the offer attracting the wrong people |
+| Before increasing budget | Scale Readiness Check -> Cross-Channel Budget Reallocation -> Bidding and Learning Sanity Check | Where to add spend, where to hold, and what risk to monitor |
+| E-commerce paid traffic is stuck | Product Feed and Catalog QA -> Landing Page Conversion Review -> Wasted Spend Finder | Is the leak in feed, page, offer, campaign, or signal quality |
+
+## How to install
+
+### Option A - Claude Code
+
+1. Clone or download this repository.
+2. Copy the skill folders into your project's `.claude/skills/` directory, or into the user-level skills directory at `~/.claude/skills/`.
+3. Start a new Claude Code session. Skills activate automatically when their description matches the conversation.
+
+```bash
+git clone https://github.com/mardab96/paid-ads-claude-skills.git
+cp -r paid-ads-claude-skills/* ~/.claude/skills/
+```
+
+### Option B - Other Claude environments
+
+The skills are plain Markdown with YAML frontmatter. Paste the relevant `SKILL.md` into context when you want to use it.
+
+## Bring your data
+
+These skills work best with:
+
+- Google Ads exports
+- Meta Ads exports
+- GA4 reports
+- GTM notes or container exports
+- Google Merchant Center diagnostics
+- product feed or catalog exports
+- landing page URLs or screenshots
+- CRM exports
+- sales notes
+- call quality notes
+- comments and objections
+- weekly performance summaries
+
+If you do not have all of it, start anyway. The skills mark missing evidence as `needs_data`.
+
+## Guardrails
+
+By default these skills do not:
+
+- change budgets
+- pause campaigns
+- publish ads
+- edit tracking setup
+- change optimization events
+- modify product feeds
+- change landing pages
+- send messages to customers or leads
+- claim performance impact without evidence
+
+Use them to structure diagnosis and prepare approval-ready recommendations.
+
+## Output standard
+
+Every useful output should separate evidence from hypothesis and end with a decision summary.
+
+Use these fields when a skill returns findings:
+
+| Field | Allowed values |
+|---|---|
+| Evidence | `export`, `screenshot`, `url`, `crm_note`, `sales_note`, `comment_sample`, `tracking_diagnostic`, `feed_diagnostic`, `hypothesis`, `needs_data` |
+| Severity | `low`, `medium`, `high`, `critical` |
+| Confidence | `low`, `medium`, `high` |
+| Business impact | `revenue`, `margin`, `lead_quality`, `conversion`, `wasted_spend`, `tracking_risk`, `capacity` |
+| Effort | `XS`, `S`, `M`, `L` |
+| Owner decision | `do_now`, `test`, `investigate`, `monitor`, `ignore`, `approval_needed` |
+
+Minimum decision summary:
+
+| Finding | Evidence | Severity | Confidence | Business impact | Effort | Owner decision |
+|---|---|---|---|---|---|---|
+
+Hard rule: if the skill lacks evidence, it must mark the finding as `hypothesis` or `needs_data`, not as fact.
+
+## Examples and references
+
+- Copy-paste prompts: [`examples/copy-paste-prompts.md`](examples/copy-paste-prompts.md)
+- Output standard: [`references/output-standard.md`](references/output-standard.md)
+
+## License and attribution
+
+Free to use, modify, and redistribute for personal and commercial work. If you ship something built on top of these skills, a credit is appreciated but not required.
+
+Built and maintained by [AdLume](https://adlume.co) - paid growth operator for AI-native teams.

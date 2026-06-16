@@ -1,0 +1,39 @@
+---
+name: advantage-plus-control-review-paid-ads
+description: Reviews Meta Advantage+ campaigns for role, creative mix, audience controls, budget concentration, signal quality, catalog/product fit, learning behavior, and incrementality risk. Use when Advantage+ spends heavily or results are hard to explain.
+---
+
+# Advantage Plus Control Review - Paid Ads
+
+## Use this skill when
+
+The user needs to diagnose Advantage+ without treating automation as the default problem.
+
+## Required input
+
+- Advantage+ campaign export.
+- Ad and creative export.
+- Product or catalog performance if relevant.
+- Pixel/CAPI event quality.
+- Budget allocation.
+- New vs returning customer data if available.
+
+## Analysis workflow
+
+1. Define Advantage+ role in the account.
+2. Check budget concentration and learning stability.
+3. Review creative and catalog mix.
+4. Check signal quality and optimization event.
+5. Look for audience or remarketing overlap.
+6. Recommend controls, creative changes, catalog fixes, or hold.
+
+## Output format
+
+| Finding | Evidence | Risk | Action | Confidence |
+|---|---|---|---|---|
+
+## Guardrails
+
+- Do not assume Advantage+ is the issue.
+- Do not recommend heavy changes during unstable learning without a reason.
+- Do not scale if lead or purchase quality is unclear.
