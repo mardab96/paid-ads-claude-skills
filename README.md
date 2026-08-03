@@ -1,4 +1,4 @@
-# Paid Ads Operator Claude Skills
+# 20 Claude Skills for Paid Ads
 
 A pack of 20 practical Claude Skills for paid ads operators, founders, and lean growth teams working across Google Ads, Meta Ads, landing pages, tracking, and weekly performance decisions.
 
@@ -57,7 +57,10 @@ Every skill is a self-contained `SKILL.md` with triggers, required inputs, analy
 
 ```bash
 git clone https://github.com/mardab96/paid-ads-claude-skills.git
-cp -r paid-ads-claude-skills/* ~/.claude/skills/
+mkdir -p ~/.claude/skills
+cp -r paid-ads-claude-skills/*paid-ads* \
+      paid-ads-claude-skills/references \
+      ~/.claude/skills/
 ```
 
 ### Option B - Other Claude environments
