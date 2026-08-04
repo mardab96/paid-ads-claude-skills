@@ -35,7 +35,23 @@ Common requests:
 4. Identify campaigns safe to scale, hold, reduce, or pause.
 5. Add monitoring triggers and rollback conditions.
 
+## Decision rules
+
+Every threshold below is a starting heuristic, not a platform rule. Recalibrate against the account's own history, and say which threshold you adjusted and why.
+
+Classification (per campaign, on the business result, not the platform number):
+
+- Scale: business-result CPA / ROAS 15%+ better than target for 14+ days, 30+ conversions in the window, tracking trusted [heuristic].
+- Hold: within 15% of target, or fewer than 30 conversions.
+- Reduce: 25-100% worse than target with 30+ conversions after the lag window.
+- Pause: spend of 3x target CPA with zero conversions after the lag window, or more than 2x target with 20+ conversions.
+- Cross-channel moves: shift no more than 20% of a channel's budget per week [heuristic]; the receiving channel's marginal CPA rises as it absorbs budget, so scale the destination in steps, not in one move.
+- Channel-role guard: money does not leave a role uncovered - demand capture (search/brand), demand creation, and remarketing are compared within role first; cutting the last capture campaign because creation looks cheaper confuses marginal and average cost.
+- Attribution overlap: when two channels claim the same conversions, deduplicate on the business source of truth before comparing CPAs; if none exists, mark the comparison medium confidence at best.
+
 ## Output format
+
+Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 ### Budget verdict
 
@@ -48,6 +64,14 @@ Common requests:
 
 | Campaign | Current spend | Proposed action | Reason | Risk | Monitoring trigger |
 |---|---:|---|---|---|---|
+
+### Missing data
+
+Name the exact exports or fields that would change the diagnosis, and which finding each one would firm up.
+
+### Approval gates
+
+List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Guardrails
 

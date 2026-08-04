@@ -29,10 +29,36 @@ The user asks if creative is the problem.
 6. Classify concepts as winner, tired winner, watchlist, replace, or insufficient data.
 7. Suggest replacement angles tied to evidence.
 
+## Decision rules
+
+Every threshold below is a starting heuristic, not a platform rule. Recalibrate against the account's own history, and say which threshold you adjusted and why.
+
+Volume floor: a concept gets a status only with spend of 3x target CPA or more AND 10+ conversions in the window [heuristic]; below that it is `insufficient data`.
+
+Status assignment (compare each concept against its own 30-day baseline):
+
+- Winner: CPA at or below target, CTR within 20% of its own baseline.
+- Tired winner: previously at target for 14+ days AND all three fatigue signals - frequency up 50%+, CTR down 30%+, CPA drift 20%+ - with CPM roughly stable (within 15%) ruling out an auction story [heuristic].
+- Watchlist: 2 of the 3 fatigue signals, or the decline is younger than 7 days.
+- Replace: tired-winner criteria persisting 14+ days with no recovery at stable spend.
+- Never-worked: never within 20% of target after 3x target CPA in spend - that is a concept failure, not fatigue.
+
+Cross-channel disambiguation: CPM up with CTR stable is auction pressure (route to bidding-learning-sanity-check); CTR stable with CVR down is the landing page (route to landing-page-conversion-review). On Google Search, frequency is not a fatigue signal; judge on CTR and impression-weighted position instead [heuristic].
+
 ## Output format
+
+Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Concept | Status | Evidence | Likely issue | Replacement angle | Confidence |
 |---|---|---|---|---|---|
+
+### Missing data
+
+Name the exact exports or fields that would change the diagnosis, and which finding each one would firm up.
+
+### Approval gates
+
+List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Guardrails
 

@@ -27,10 +27,38 @@ The user wants to clean search intent.
 4. Identify queries worth isolating or testing.
 5. Flag terms that need sales or CRM quality review.
 
+## Decision rules
+
+Every threshold below is a starting heuristic, not a platform rule. Recalibrate against the account's own history, and say which threshold you adjusted and why.
+
+Evidence floors before a negation (nothing gets negated on 3 clicks):
+
+- A single term needs 10+ clicks or spend of 1x target CPA or more with zero conversions before it can be negated on performance [heuristic]. Below that, it can only be negated on relevance (the term is unambiguously not the business).
+- An n-gram cluster (terms sharing a token pattern) can be negated as a group when the cluster totals 20+ clicks or 2x target CPA with zero conversions [heuristic] - this is how low-volume junk gets caught without per-term floors.
+- Long sales cycles: extend judgment to the sales-cycle window; a zero-conversion term inside an open window is `needs_data`.
+
+Negative placement rules:
+
+- Exact-match negative for a specific bad query; phrase-match negative for a bad token pattern.
+- Ad group level when the term is wrong for that ad group but right elsewhere; campaign level when wrong for the campaign; shared list when wrong for the whole account (competitor research, jobs, free-seekers).
+- Brand, competitor and research intent are classified separately and never mixed into one negative list.
+
+For raw search-term CSVs, run `../scripts/ngram_terms.py` to aggregate 1-3 gram clusters with summed cost and conversions, ranked by wasted spend.
+
 ## Output format
+
+Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Term or cluster | Intent | Spend | Result | Recommendation | Level |
 |---|---|---:|---|---|---|
+
+### Missing data
+
+Name the exact exports or fields that would change the diagnosis, and which finding each one would firm up.
+
+### Approval gates
+
+List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Guardrails
 

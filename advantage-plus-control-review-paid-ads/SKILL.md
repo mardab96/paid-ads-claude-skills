@@ -29,10 +29,29 @@ The user needs to diagnose Advantage+ without treating automation as the default
 5. Look for audience or remarketing overlap.
 6. Recommend controls, creative changes, catalog fixes, or hold.
 
+## Decision rules
+
+Every threshold below is a starting heuristic, not a platform rule. Recalibrate against the account's own history, and say which threshold you adjusted and why.
+
+- Budget concentration: one creative or product set absorbing 70%+ of spend [heuristic] - healthy if its own CPA / ROAS beats target, a constraint if it merely matches average. Post-promo concentration is expected for 7-14 days; do not call it structural inside that window.
+- Learning stability: an ad set under ~50 optimization events per week is under-fed [platform guidance]; recommend broader events or consolidation before blaming the automation.
+- Remarketing overlap: when Advantage+ overlaps an explicit remarketing campaign, the incrementality question is named in the output (Advantage+ may be re-capturing warm users and booking them as prospecting wins); recommend an audience-control check, not a rebuild.
+- Manual rebuild is recommended only when a named signal benefit exists (cleaner event, better exclusions); "we want control back" alone is not a diagnosis.
+
 ## Output format
+
+Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Finding | Evidence | Risk | Action | Confidence |
 |---|---|---|---|---|
+
+### Missing data
+
+Name the exact exports or fields that would change the diagnosis, and which finding each one would firm up.
+
+### Approval gates
+
+List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Guardrails
 

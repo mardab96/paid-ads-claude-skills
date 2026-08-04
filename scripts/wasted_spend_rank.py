@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Wasted-spend ranker for wasted-spend-finder-paid-ads.
+
+Applies the skill's Decision rules deterministically to a segment-level CSV:
+waste candidate (spend >= 2x target CPA, zero conversions, window closed),
+expected-conversions test (clicks x baseline CVR), weak segment, needs_data.
+Totals reclaimable spend by confidence tier so the headline number is
+reproducible instead of narrated.
+
+Input CSV columns (auto-detected): segment name, spend, clicks, conversions.
+Optional column `window_closed` (yes/no) - without it, pass --assume-closed
+explicitly or every zero-conversion segment stays needs_data.
+
+Usage:
+  python3 wasted_spend_rank.py segments.csv --target-cpa 60 --baseline-cvr 0.02 --assume-closed
+
+Exit codes: 0 ok, 2 could not read input.
+"""
+import argparse, csv, sys
+
+def num(v):
+    v = str(v or "").replace(",", "").replace("$", "").replace("%", "").strip()
+    try:
+        return float(v)
+    except ValueError:
+        return 0.0
+
+def pick(header, cands):
+    for h in header:
+        if any(c in h.strip().lower() for c in cands):
+            return h
+    return None
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("csvfile")
+    ap.add_argument("--target-cpa", type=float, required=True)
+    ap.add_argument("--baseline-cvr", type=float, required=True,
+                    help="account baseline CVR as a fraction, e.g. 0.02")
+    ap.add_argument("--waste-multiple", type=float, default=2.0,
+                    help="spend >= N x target CPA with 0 conv = waste [heuristic]")
+    ap.add_argument("--assume-closed", action="store_true",
+                    help="treat all rows as past the conversion window")
+    a = ap.parse_args()
+
+    try:
+        with open(a.csvfile, newline="", encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+    except OSError as e:
+        print(f"READ FAILED (not the same as a clean account): {e}", file=sys.stderr)
+        sys.exit(2)
+    if not rows:
+        print("CSV read fine but has zero rows - a finding about the export, not the account.")
+        return
+
+    header = list(rows[0].keys())
+    c_name = pick(header, ["segment", "term", "placement", "audience", "campaign", "name"])
+    c_spend = pick(header, ["spend", "cost", "amount"])
+    c_clicks = pick(header, ["clicks"])
+    c_conv = pick(header, ["conversions", "results", "leads", "purchases"])
+    c_closed = pick(header, ["window_closed", "closed"])
+    if not c_name or not c_spend:
+        sys.exit(f"could not detect segment/spend columns. Header: {header}")
+
+    tiers = {"high": 0.0, "medium": 0.0}
+    print(f"Rules: waste = spend >= {a.waste_multiple:.1f}x target CPA ({a.waste_multiple*a.target_cpa:.0f}) "
+          f"with 0 conversions after the window; expected conversions = clicks x "
+          f"baseline CVR {a.baseline_cvr*100:.1f}%; >= 3 expected with 0 actual = waste "
+          f"[heuristics from the skill]\n")
+    print("| Segment | Spend | Clicks | Conv | Expected conv | Class | Confidence |")
+    print("|---|---:|---:|---:|---:|---|---|")
+    for r in sorted(rows, key=lambda r: -num(r.get(c_spend))):
+        name = r[c_name]
+        spend = num(r.get(c_spend))
+        clicks = num(r.get(c_clicks)) if c_clicks else 0.0
+        conv = num(r.get(c_conv)) if c_conv else 0.0
+        closed = a.assume_closed or (c_closed and str(r.get(c_closed, "")).strip().lower() in ("yes", "true", "1"))
+        expected = clicks * a.baseline_cvr
+        if conv == 0:
+            if not closed:
+                cls, conf = "needs_data (window open)", "-"
+            elif spend >= a.waste_multiple * a.target_cpa and expected >= 3:
+                cls, conf = "waste candidate", "high"
+                tiers["high"] += spend
+            elif spend >= a.waste_multiple * a.target_cpa:
+                cls, conf = "waste candidate (thin click base)", "medium"
+                tiers["medium"] += spend
+            else:
+                cls, conf = "needs_data (below spend floor)", "-"
+        elif conv >= 5 and spend / conv > 2 * a.target_cpa:
+            cls, conf = "weak segment - deep-dive before cutting", "medium"
+        else:
+            cls, conf = "not waste at these rules", "-"
+        print(f"| {name} | {spend:,.0f} | {clicks:,.0f} | {conv:,.0f} | {expected:,.1f} | {cls} | {conf} |")
+    print(f"\nReclaimable (high confidence): {tiers['high']:,.0f}")
+    print(f"Reclaimable (medium confidence, report separately): {tiers['medium']:,.0f}")
+    print("Never present the combined number as savings. Tracking-gap segments "
+          "must be resolved by the signal audit before any cut.")
+
+if __name__ == "__main__":
+    main()

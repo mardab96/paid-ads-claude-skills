@@ -6,8 +6,18 @@ const requiredSections = [
   "## Use this skill when",
   "## Required input",
   "## Analysis workflow",
+  "## Decision rules",
   "## Output format",
+  "### Missing data",
+  "### Approval gates",
   "## Guardrails",
+];
+
+// Output-standard enums: a section heading can exist while tables ignore the
+// labels, so assert at least one enum string appears (the false-pass the
+// section check alone would allow).
+const requiredStrings = [
+  "do_now / test / investigate / monitor / ignore / approval_needed",
 ];
 
 function walk(dir) {
@@ -38,6 +48,17 @@ for (const file of skillFiles) {
 
   for (const section of requiredSections) {
     if (!text.includes(section)) failures.push(`${rel}: missing ${section}`);
+  }
+
+  for (const s of requiredStrings) {
+    if (!text.includes(s)) failures.push(`${rel}: missing output-standard enum line`);
+  }
+
+  // Every ../ path a skill cites must exist relative to its folder.
+  const refMatches = text.match(/\.\.\/[A-Za-z0-9_./-]+/g) || [];
+  for (const ref of refMatches) {
+    const target = path.resolve(path.dirname(file), ref.replace(/[).,`'":;]+$/, ""));
+    if (!fs.existsSync(target)) failures.push(`${rel}: broken relative reference ${ref}`);
   }
 
   if (text.includes("—") || text.includes("–")) failures.push(`${rel}: contains dash character outside ASCII hyphen`);

@@ -30,10 +30,30 @@ The user needs a focused PMax diagnosis inside a broader paid ads review.
 5. Check feed, value, and tracking issues.
 6. Recommend controls, exclusions, segmentation, or hold.
 
+## Decision rules
+
+Every threshold below is a starting heuristic, not a platform rule. Recalibrate against the account's own history, and say which threshold you adjusted and why.
+
+- Cannibalization case: brand terms visible in search insights at a meaningful share (roughly 20%+ of categories or spend) while an active brand Search campaign exists [heuristic] -> recommend brand exclusions and state the tradeoff (reported PMax ROAS will drop; that drop is honesty, not damage).
+- Asset group floor: groups under ~10-15 conversions per month are consolidation candidates [heuristic]; more groups than volume feeds is fragmentation, same rule as campaigns.
+- Spend concentration: top products absorbing 70%+ of spend [heuristic] is a flag - healthy if their ROAS beats target, a feed-mix constraint if not; route feed issues to product-feed-catalog-qa.
+- Signal quality outranks structure: with a weak or duplicated conversion signal, no structural change to PMax is recommended until the signal audit passes - PMax amplifies whatever it is fed.
+- Channel-split inference: without official reporting, infer from placement/asset clues and label every such number as an estimate.
+
 ## Output format
+
+Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Issue | Evidence | Impact | Recommendation | Confidence |
 |---|---|---|---|---|
+
+### Missing data
+
+Name the exact exports or fields that would change the diagnosis, and which finding each one would firm up.
+
+### Approval gates
+
+List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Guardrails
 

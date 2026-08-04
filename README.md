@@ -2,6 +2,8 @@
 
 A pack of 20 practical Claude Skills for paid ads operators, founders, and lean growth teams working across Google Ads, Meta Ads, landing pages, tracking, and weekly performance decisions.
 
+Every skill carries a `Decision rules` section with unit-carrying thresholds (each labeled as a starting heuristic to recalibrate per account), and every output ends with `Missing data` and `Approval gates` sections using the shared output standard. Four number-heavy jobs ship deterministic helpers in `scripts/` (anomaly baselines, experiment significance, wasted-spend ranking, search-term n-grams), so the arithmetic on long exports is computed, not eyeballed. `examples/copy-paste-prompts.md` has a ready starting prompt for all 20 skills.
+
 This package builds on the earlier Google Ads and Meta Ads skill packs, but the job is different. Those packs are platform-specific. This one is built for the recurring cross-platform questions that usually decide whether paid traffic is working:
 
 - where the budget is leaking
@@ -60,6 +62,7 @@ git clone https://github.com/mardab96/paid-ads-claude-skills.git
 mkdir -p ~/.claude/skills
 cp -r paid-ads-claude-skills/*paid-ads* \
       paid-ads-claude-skills/references \
+      paid-ads-claude-skills/scripts \
       ~/.claude/skills/
 ```
 

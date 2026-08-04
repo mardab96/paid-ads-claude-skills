@@ -27,10 +27,29 @@ The user wants to know whether the funnel sells one clear promise.
 3. Identify overpromises, vague claims, and missing proof.
 4. Recommend copy or funnel fixes.
 
+## Decision rules
+
+Every threshold below is a starting heuristic, not a platform rule. Recalibrate against the account's own history, and say which threshold you adjusted and why.
+
+- Mismatch severity, in order: contradiction (ad promises X, page says not-X, or price/promo differs) > omission (ad promise absent from the page above the fold) > tone drift (same facts, different framing). Only contradictions and omissions justify funnel changes; tone drift is a note.
+- A mismatch is material only on the primary conversion path; a footer inconsistency is minor by definition.
+- Every fix names its owner surface: ad copy, landing page, form, or follow-up - one surface per fix, no "align messaging" items.
+- Overpromise flag: any ad claim without proof on the page (numbers, named customers, mechanism) is listed even when consistent, because consistent overpromising still burns lead quality downstream.
+
 ## Output format
+
+Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Funnel step | Current message | Mismatch | Risk | Fix |
 |---|---|---|---|---|
+
+### Missing data
+
+Name the exact exports or fields that would change the diagnosis, and which finding each one would firm up.
+
+### Approval gates
+
+List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Guardrails
 

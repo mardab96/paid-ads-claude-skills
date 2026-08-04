@@ -33,10 +33,40 @@ The user wants to know if bidding or learning setup makes sense.
 6. Identify campaigns stuck in learning or constrained by budget.
 7. Recommend hold, simplify, change event, adjust budget, or investigate.
 
+## Decision rules
+
+Every threshold below is a starting heuristic, not a platform rule. Recalibrate against the account's own history, and say which threshold you adjusted and why.
+
+Strategy-vs-volume reference table:
+
+| Setup | Volume floor before the setup is well fed |
+|---|---|
+| Google tCPA / tROAS | ~30 conversions in the last 30 days per campaign [platform guidance range - verify current docs] |
+| Google Max Conversions / Max Value (no target) | works lower, but under ~15 conversions/30d expect volatility [heuristic] |
+| Meta ad set | ~50 optimization events per week to exit learning limited [platform guidance] |
+| Value-based bidding (either platform) | needs value data on most conversions; below ~50% value coverage, value bidding is under-fed [heuristic] |
+
+Target sanity:
+
+- Target too tight: a tCPA / tROAS target more than 15-20% better than the trailing 30-day actual is a starvation flag [heuristic] - recommend stepping the target toward actual, not a strategy change.
+- Target moves count as changes: more than one target change per 2 weeks per campaign keeps resetting learning [heuristic].
+- Under-fed setups get one of two fixes, in this order: broaden the optimization event (shallower but cleaner volume), or consolidate campaigns so conversions pool. Strategy change is the last resort.
+- Recent-change quarantine: no verdict on stability within one conversion-delay window of a bid strategy, target, or budget change over 20%.
+
 ## Output format
+
+Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Campaign | Current setup | Issue | Evidence | Recommendation | Risk |
 |---|---|---|---|---|---|
+
+### Missing data
+
+Name the exact exports or fields that would change the diagnosis, and which finding each one would firm up.
+
+### Approval gates
+
+List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Guardrails
 
