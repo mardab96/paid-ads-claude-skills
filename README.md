@@ -136,21 +136,17 @@ It checks:
 
 Every useful output should separate evidence from hypothesis and end with a decision summary.
 
-Use these fields when a skill returns findings:
+Core fields every skill uses in its findings table:
 
 | Field | Allowed values |
 |---|---|
-| Evidence | `export`, `screenshot`, `url`, `crm_note`, `sales_note`, `comment_sample`, `tracking_diagnostic`, `feed_diagnostic`, `hypothesis`, `needs_data` |
-| Severity | `low`, `medium`, `high`, `critical` |
+| Evidence | `export`, `screenshot`, `url`, `notes`, `hypothesis`, `needs_data` (refine `notes` with a source, e.g. `notes (CRM)`) |
 | Confidence | `low`, `medium`, `high` |
-| Business impact | `revenue`, `margin`, `lead_quality`, `conversion`, `wasted_spend`, `tracking_risk`, `capacity` |
-| Effort | `XS`, `S`, `M`, `L` |
 | Owner decision | `do_now`, `test`, `investigate`, `monitor`, `ignore`, `approval_needed` |
 
-Minimum decision summary:
-
-| Finding | Evidence | Severity | Confidence | Business impact | Effort | Owner decision |
-|---|---|---|---|---|---|---|
+Optional columns a skill may add when they carry information: Severity
+(`low`-`critical`), Business impact, Effort (`XS`-`L`). Every output ends with
+`Missing data` and `Approval gates` sections.
 
 Hard rule: if the skill lacks evidence, it must mark the finding as `hypothesis` or `needs_data`, not as fact.
 

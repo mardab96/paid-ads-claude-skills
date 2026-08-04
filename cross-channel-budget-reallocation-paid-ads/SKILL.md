@@ -44,8 +44,8 @@ Classification (per campaign, on the business result, not the platform number):
 - Scale: business-result CPA / ROAS 15%+ better than target for 14+ days, 30+ conversions in the window, tracking trusted [heuristic].
 - Hold: within 15% of target, or fewer than 30 conversions.
 - Reduce: 25-100% worse than target with 30+ conversions after the lag window.
-- Pause: spend of 3x target CPA with zero conversions after the lag window, or more than 2x target with 20+ conversions.
-- Cross-channel moves: shift no more than 20% of a channel's budget per week [heuristic]; the receiving channel's marginal CPA rises as it absorbs budget, so scale the destination in steps, not in one move.
+- Pause: spend of 3x target CPA with zero conversions after the lag window, or more than 2x target with 20+ conversions. Pause here is the post-diagnosis action at campaign scope: a weak campaign routes through wasted-spend-finder (segment scope) first, and pauses only when the deep dive found no fixable segment.
+- Cross-channel moves: shift no more than 20% of a channel's budget per week [heuristic]; the receiving channel's marginal CPA rises as it absorbs budget, so scale the destination in steps, not in one move. Within the destination, per-campaign steps follow scale-readiness-check pacing (+20% per step, one step per 72h); this weekly channel cap and that per-campaign cadence are the same brake at two scopes, and the tighter one wins.
 - Channel-role guard: money does not leave a role uncovered - demand capture (search/brand), demand creation, and remarketing are compared within role first; cutting the last capture campaign because creation looks cheaper confuses marginal and average cost.
 - Attribution overlap: when two channels claim the same conversions, deduplicate on the business source of truth before comparing CPAs; if none exists, mark the comparison medium confidence at best.
 

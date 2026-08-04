@@ -4,29 +4,30 @@ Use this standard across the Paid Ads Operator Claude Skills.
 
 ## Required sections
 
-Every skill should return:
+Every skill returns:
 
-1. `Executive verdict`
-2. `Evidence map`
-3. `Findings`
-4. `Missing data`
-5. `Owner decision`
-6. `Approval gates`
+1. Findings table (the skill's own format)
+2. `Missing data`
+3. `Approval gates`
+
+Skills whose job is a single call (triage, tracking audit, scale readiness,
+weekly readout) additionally open with an executive verdict section. Do not
+add verdict theater to skills that produce a ranked table.
 
 ## Evidence labels
 
-Use one of:
+Core enum, used in every output table:
 
 - `export`
 - `screenshot`
 - `url`
-- `crm_note`
-- `sales_note`
-- `comment_sample`
-- `tracking_diagnostic`
-- `feed_diagnostic`
+- `notes`
 - `hypothesis`
 - `needs_data`
+
+When precision helps, refine `notes` with a source suffix in the same cell,
+for example `notes (CRM)`, `notes (sales)`, `notes (comment sample)`. The
+core six are the enum; the refinements are optional and never replace it.
 
 ## Decision labels
 

@@ -33,6 +33,8 @@ The user asks if creative is the problem.
 
 Every threshold below is a starting heuristic, not a platform rule. Recalibrate against the account's own history, and say which threshold you adjusted and why.
 
+What a concept is (statuses attach to concepts, so the partition must be stable): group ads that share the same promise AND the same proof mechanism; format (video vs static) and audience split do not create new concepts, a changed promise or mechanism does. When ad naming encodes concepts, use it and say so. Always output the ad-to-concept mapping table so a second run (or next week's run) reuses the same partition instead of regrouping. An ad spanning two concepts goes to the one its hook leads with, noted as shared.
+
 Volume floor: a concept gets a status only with spend of 3x target CPA or more AND 10+ conversions in the window [heuristic]; below that it is `insufficient data`.
 
 Status assignment (compare each concept against its own 30-day baseline):

@@ -61,6 +61,11 @@ def main():
     c_closed = pick(header, ["window_closed", "closed"])
     if not c_name or not c_spend:
         sys.exit(f"could not detect segment/spend columns. Header: {header}")
+    if not c_clicks or not c_conv:
+        print(f"WARNING: {'clicks' if not c_clicks else ''}{' and ' if not c_clicks and not c_conv else ''}"
+              f"{'conversions' if not c_conv else ''} column not detected - those values "
+              f"read as zero, which is a column-name miss, not an account fact. "
+              f"Header: {header}", file=sys.stderr)
 
     tiers = {"high": 0.0, "medium": 0.0}
     print(f"Rules: waste = spend >= {a.waste_multiple:.1f}x target CPA ({a.waste_multiple*a.target_cpa:.0f}) "
@@ -83,8 +88,8 @@ def main():
                 cls, conf = "waste candidate", "high"
                 tiers["high"] += spend
             elif spend >= a.waste_multiple * a.target_cpa:
-                cls, conf = "waste candidate (thin click base)", "medium"
-                tiers["medium"] += spend
+                # skill rule: expected < 3 conversions -> needs_data, not waste
+                cls, conf = "needs_data (thin click base)", "-"
             else:
                 cls, conf = "needs_data (below spend floor)", "-"
         elif conv >= 5 and spend / conv > 2 * a.target_cpa:

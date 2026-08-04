@@ -18,6 +18,7 @@ const requiredSections = [
 // section check alone would allow).
 const requiredStrings = [
   "do_now / test / investigate / monitor / ignore / approval_needed",
+  "export / screenshot / url / notes / hypothesis / needs_data",
 ];
 
 function walk(dir) {
