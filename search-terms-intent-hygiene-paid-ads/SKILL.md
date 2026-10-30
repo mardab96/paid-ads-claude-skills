@@ -5,7 +5,7 @@ description: Reviews Google Ads search terms and intent quality to build a negat
 
 # Search Terms and Intent Hygiene - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -18,6 +18,8 @@ The user wants to clean search intent.
 - Match type, clicks, cost, conversions, CPA, revenue, and value where available.
 - Business model and offer.
 - Negative keyword lists.
+- Target CPA and sales-cycle or conversion-lag window. Without them, performance
+  negation decisions are `needs_data`.
 
 ## Analysis workflow
 
@@ -47,7 +49,7 @@ For raw search-term CSVs, run `../scripts/ngram_terms.py` to aggregate 1-3 gram 
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Term or cluster | Intent | Spend | Result | Recommendation | Level |
 |---|---|---:|---|---|---|
@@ -59,6 +61,21 @@ Name the exact exports or fields that would change the diagnosis, and which find
 ### Approval gates
 
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
+
+## Practical example
+
+Illustrative made-up account, not a real advertiser.
+
+Input: target CPA $40. Search terms with zero conversions: "free crm template" 12 clicks, "crm jobs" 4 clicks and $6, "crm for dentists" 3 clicks. Terms containing "free": 26 clicks in total. Sales cycle 45 days, window still open for the dentist term.
+
+| Term | Evidence | Verdict |
+|---|---|---|
+| free crm template | 12 clicks, 0 conversions, above 10 clicks | exact negative |
+| crm jobs | 4 clicks, but unambiguously not the business | exact negative on relevance |
+| "free" cluster | 26 clicks, 0 conversions, above 20 | phrase negative at campaign level |
+| crm for dentists | 3 clicks, window open | needs_data, do not negate |
+
+Approval needed before any negative list changes.
 
 ## Guardrails
 

@@ -5,7 +5,7 @@ description: Reviews Google Ads, Meta Ads, landing page, tracking, and business 
 
 # Paid Ads Account Triage
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -54,7 +54,7 @@ Routing: this skill picks WHAT is broken, siblings go deep. Wasted spend -> wast
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 ### Executive verdict
 
@@ -76,6 +76,8 @@ List data that would change the diagnosis.
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: Google + Meta 30-day summaries, target CPA $60. Google $9,000 spend / 180 conv / CPA $50. Meta $6,000 / 40 conv / CPA $150. Note: Meta conversions counted by both Pixel and a CRM import.
 

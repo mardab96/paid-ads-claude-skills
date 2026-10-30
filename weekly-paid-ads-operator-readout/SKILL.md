@@ -5,7 +5,7 @@ description: Produces a weekly paid ads operator update across Google Ads, Meta 
 
 # Weekly Paid Ads Operator Readout
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -41,7 +41,7 @@ Every threshold below is a starting heuristic, not a platform rule. Recalibrate 
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 ### Weekly verdict
 
@@ -64,6 +64,20 @@ Name the exact exports or fields that would change the diagnosis, and which find
 ### Approval gates
 
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
+
+## Practical example
+
+Illustrative made-up account, not a real advertiser.
+
+Input: this week vs last week. Spend $9,800 vs $9,100. Google Search CPA $78 vs $64 on 94 conversions. Meta leads 18 vs 15 per week. Bid target on Google Search changed Tuesday.
+
+| Metric | Move | Rule | In "What changed" |
+|---|---|---|---|
+| Spend | +7.7% | always reported | yes |
+| Google Search CPA | +21.9% | above 15% and 94 is above 30 conversions | yes |
+| Meta leads | +20% | under 30 per week, so the band is 25% | no |
+
+Driver: the Tuesday bid target change matches the timing and the pattern. Confidence high. Approval ask: raise Google Search budget by $300 per week for 2 weeks. Trigger: CPA back under $65. Rollback: revert if CPA stays above $75 for 7 days.
 
 ## Guardrails
 

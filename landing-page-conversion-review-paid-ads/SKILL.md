@@ -5,7 +5,7 @@ description: Reviews landing pages for paid traffic conversion issues: message m
 
 # Landing Page Conversion Review - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -40,7 +40,7 @@ Every threshold below is a starting heuristic, not a platform rule. Recalibrate 
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Issue | Evidence | Severity | Suggested fix | Expected impact | Confidence |
 |---|---|---|---|---|---|
@@ -52,6 +52,23 @@ Name the exact exports or fields that would change the diagnosis, and which find
 ### Approval gates
 
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
+
+## Practical example
+
+Illustrative made-up account, not a real advertiser.
+
+Input: one landing page URL, 140 ad clicks, CTR 4.1%, mobile form screenshot.
+
+| Finding | Severity | Owner surface | Fix |
+|---|---|---|---|
+| Phone keyboard covers the submit button on mobile | blocker | form | move the button above the keyboard fold |
+| Headline does not state the offer | major | landing page | lead with the offer and who it is for |
+| Testimonials sit under three screens of copy | minor | landing page | move up after the blocker and major fixes |
+
+140 clicks is under the ~200 floor, so conversion rate claims are withheld and
+the findings are labeled as heuristics. Expected impact: direction only. CTR is
+healthy, but the page does not pass this review; fix the blocker and major issue
+before routing the diagnosis to traffic intent.
 
 ## Guardrails
 

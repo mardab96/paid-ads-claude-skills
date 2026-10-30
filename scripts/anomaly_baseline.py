@@ -19,14 +19,20 @@ from datetime import datetime
 def num(v):
     v = str(v or "").replace(",", "").replace("$", "").replace("%", "").strip()
     try:
-        return float(v)
+        value = float(v)
     except ValueError:
-        return 0.0
+        return None
+    return value if math.isfinite(value) else None
 
 def parse_date(s):
-    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%m/%d/%Y", "%Y/%m/%d"):
+    raw = str(s).strip()[:10]
+    if "/" in raw:
+        raise ValueError(
+            f"ambiguous slash date {raw!r}; re-export dates as YYYY-MM-DD"
+        )
+    for fmt in ("%Y-%m-%d", "%Y/%m/%d"):
         try:
-            return datetime.strptime(str(s).strip()[:10], fmt)
+            return datetime.strptime(raw, fmt)
         except ValueError:
             continue
     return None
@@ -77,15 +83,29 @@ def main():
         col = pick(header, cands)
         if col:
             metric_cols[key] = col
+    missing_metrics = {"spend", "clicks", "conversions"} - set(metric_cols)
+    if missing_metrics:
+        sys.exit(
+            "missing required metric column(s): " + ", ".join(sorted(missing_metrics))
+        )
 
     daily = {}
-    for r in rows:
-        d = parse_date(r[c_date])
+    for row_number, r in enumerate(rows, start=2):
+        try:
+            d = parse_date(r[c_date])
+        except ValueError as exc:
+            sys.exit(f"row {row_number}: {exc}")
         if not d:
-            continue
+            sys.exit(f"row {row_number}: invalid date {r[c_date]!r}")
         day = daily.setdefault(d.date(), {})
         for key, col in metric_cols.items():
-            day[key] = day.get(key, 0.0) + num(r.get(col))
+            value = num(r.get(col))
+            if value is None:
+                sys.exit(
+                    f"row {row_number}: {key} is blank or non-numeric; "
+                    "not read as zero"
+                )
+            day[key] = day.get(key, 0.0) + value
     days = sorted(daily)
     if len(days) < a.anomaly_days + 7:
         print(f"Only {len(days)} days of data - too short for a {a.baseline_days}d baseline. "
@@ -134,16 +154,31 @@ def main():
             print(f"| {m} | - | - | - | - | insufficient baseline |")
             continue
         av = sum(anom_vals) / len(anom_vals)
-        z = (av - mean) / sd if sd else 0.0
-        if not volume_ok:
-            verdict = "monitor (volume floor not met)"
-        elif abs(z) < 2:
-            verdict = "within normal variance - monitor"
-        elif abs(z) < 3:
-            verdict = "investigate"
+        tol = 1e-9 * max(1.0, abs(mean))
+        if sd <= tol:
+            if abs(av - mean) <= tol:
+                z_text = "0.0"
+                verdict = "unchanged from constant baseline - monitor"
+            else:
+                z_text = "undefined (SD 0)"
+                verdict = (
+                    "changed from constant baseline - at least investigate; "
+                    "judge size and change log, not Z"
+                )
         else:
-            verdict = "significant"
-        print(f"| {m} | {mean:,.2f} | {sd:,.2f} | {av:,.2f} | {z:+.1f} | {verdict} |")
+            z = (av - mean) / sd
+            z_text = f"{z:+.1f}"
+            if not volume_ok:
+                verdict = "monitor (volume floor not met)"
+            elif abs(z) < 2:
+                verdict = "within normal variance - monitor"
+            elif abs(z) < 3:
+                verdict = "investigate"
+            else:
+                verdict = "significant"
+        if not volume_ok and sd > tol:
+            verdict = "monitor (volume floor not met)"
+        print(f"| {m} | {mean:,.2f} | {sd:,.2f} | {av:,.2f} | {z_text} | {verdict} |")
     print("\nTracking changes outrank statistics: a logged tracking or site change in "
           "the window makes the verdict 'significant' regardless of Z. Attribution "
           "order and the change-log check stay with the skill.")

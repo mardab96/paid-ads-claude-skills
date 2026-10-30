@@ -5,7 +5,7 @@ description: Reviews paid ads performance for signs of competitor pressure, auct
 
 # Competitor and Auction Pressure Review - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -18,6 +18,8 @@ The user suspects outside market pressure.
 - Competitor notes or screenshots.
 - Offer and creative changes.
 - Seasonality context.
+- Campaign list, status, and material campaign-set changes for each compared
+  window. Without this, the trend comparison is `needs_data`.
 
 ## Analysis workflow
 
@@ -42,7 +44,7 @@ How to read the instruments (Google auction insights):
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Signal | Evidence | Interpretation | Action | Confidence |
 |---|---|---|---|---|
@@ -54,6 +56,20 @@ Name the exact exports or fields that would change the diagnosis, and which find
 ### Approval gates
 
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
+
+## Practical example
+
+Illustrative made-up account, not a real advertiser.
+
+Input: Google auction insights, one Search campaign, 4,200 impressions in the window. Competitor overlap rate rose from 31% to 44% (+13 percentage points). CPC rose 12% in week 2. Conversion rate fell in week 4. Lost IS (budget) flat at 3%, Lost IS (rank) 18% to 27%. A second campaign shows 640 impressions.
+
+| Finding | Evidence | Verdict |
+|---|---|---|
+| Costs moved before outcomes | overlap and CPC first, conversions two weeks later | pressure case holds |
+| Budget is not the limit | Lost IS (budget) flat | no budget fix |
+| Second campaign | 640 impressions, under ~1,000 | no verdict |
+
+Response ladder: ad relevance and ad strength first, bids second. One competitor row reads "< 10%", which is a bound, not a number. Say so in the readout.
 
 ## Guardrails
 

@@ -5,7 +5,7 @@ description: Checks if a paid ads account is ready for more budget using convers
 
 # Scale Readiness Check - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -48,7 +48,7 @@ Step rules: +20% per step [heuristic], one step per 72 hours or one conversion-d
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 ### Scale verdict
 
@@ -71,6 +71,8 @@ Name the exact exports or fields that would change the diagnosis, and which find
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: proposal to raise the winning campaign from $200/day to $300/day. CPA $52 vs $60 target for 19 days, 74 conversions in 30 days, tracking verdict `ready` from a prior audit, one fresh creative concept approved, lead gen with 44% qualification rate known.
 

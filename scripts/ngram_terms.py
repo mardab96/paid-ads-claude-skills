@@ -13,15 +13,23 @@ Usage:
 
 Exit codes: 0 ok, 2 could not read input.
 """
-import argparse, csv, sys
+import argparse, csv, math, re, sys
 from collections import defaultdict
 
 def num(v):
-    v = str(v or "").replace(",", "").replace("$", "").replace("%", "").strip()
+    text = str(v or "").replace("$", "").replace("%", "").strip()
+    if not text:
+        return None
+    text = re.sub(r"[^\d,.\-]", "", text)
+    if "," in text and "." in text:
+        text = text.replace(",", "") if text.rfind(".") > text.rfind(",") else text.replace(".", "").replace(",", ".")
+    elif "," in text:
+        text = text.replace(",", ".") if len(text.rsplit(",", 1)[1]) <= 2 else text.replace(",", "")
     try:
-        return float(v)
+        value = float(text)
     except ValueError:
-        return 0.0
+        return None
+    return value if math.isfinite(value) and value >= 0 else None
 
 def pick(header, cands):
     for h in header:
@@ -55,15 +63,24 @@ def main():
     c_cost = pick(header, ["cost", "spend"])
     c_clicks = pick(header, ["clicks"])
     c_conv = pick(header, ["conversions", "conv"])
-    if not c_term or not c_cost:
-        sys.exit(f"could not detect term/cost columns. Header: {header}")
+    if not c_term or not c_cost or not c_clicks or not c_conv:
+        sys.exit(
+            "could not detect term, cost, clicks and conversions columns. "
+            f"Header: {header}"
+        )
 
     grams = defaultdict(lambda: {"cost": 0.0, "clicks": 0.0, "conv": 0.0, "terms": 0})
-    for r in rows:
+    for row_number, r in enumerate(rows, start=2):
         term = str(r[c_term]).lower().strip()
         toks = [t for t in term.split() if t]
-        cost, clicks = num(r.get(c_cost)), num(r.get(c_clicks)) if c_clicks else 0.0
-        conv = num(r.get(c_conv)) if c_conv else 0.0
+        cost, clicks, conv = num(r.get(c_cost)), num(r.get(c_clicks)), num(r.get(c_conv))
+        if not toks:
+            continue
+        if cost is None or clicks is None or conv is None:
+            sys.exit(
+                f"row {row_number}: cost, clicks or conversions is blank/invalid; "
+                "not read as zero"
+            )
         seen = set()
         for n in range(a.min_n, a.max_n + 1):
             for i in range(len(toks) - n + 1):
@@ -83,9 +100,11 @@ def main():
         cands.append((g, d, meets))
     cands.sort(key=lambda x: -x[1]["cost"])
 
-    print(f"Zero-conversion n-gram clusters, ranked by wasted cost. Cluster negation "
-          f"floor: {a.cluster_clicks:.0f}+ clicks or {2*a.target_cpa:.0f} cost [heuristic]. "
-          f"{len(rows)} terms scanned.\n")
+    print(
+        "Zero-conversion n-gram clusters, ranked by candidate cost. Cluster negation "
+        f"floor: {a.cluster_clicks:.0f}+ clicks or {2*a.target_cpa:.0f} cost "
+        f"[heuristic]. {len(rows)} terms scanned.\n"
+    )
     print("| N-gram | Terms | Cost | Clicks | Meets negation floor |")
     print("|---|---:|---:|---:|---|")
     for g, d, meets in cands[:a.top]:

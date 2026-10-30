@@ -5,7 +5,7 @@ description: Reviews Google Ads Performance Max campaigns for control, search in
 
 # Performance Max Control Review - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -42,7 +42,7 @@ Every threshold below is a starting heuristic, not a platform rule. Recalibrate 
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Issue | Evidence | Impact | Recommendation | Confidence |
 |---|---|---|---|---|
@@ -54,6 +54,20 @@ Name the exact exports or fields that would change the diagnosis, and which find
 ### Approval gates
 
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
+
+## Practical example
+
+Illustrative made-up account, not a real advertiser.
+
+Input: one PMax campaign with an active brand Search campaign. Search insights show brand terms in 34% of categories. 4 asset groups, two with 6 and 8 conversions per month. Top 3 products take 78% of spend at 2.1 ROAS against a 3.0 target.
+
+| Finding | Evidence | Action |
+|---|---|---|
+| Brand cannibalization case | 34% is above the ~20% mark and a brand Search campaign exists | recommend brand exclusions. Reported PMax ROAS will drop. That is honesty, not damage |
+| Two asset groups under ~10 to 15 conversions a month | 6 and 8 | consolidation candidates |
+| Spend concentration | 78% on top 3 products, ROAS below target | feed-mix constraint, route to product-feed-catalog-qa |
+
+Conversion signal not yet audited, so no structure change beyond exclusions until it passes. Approval needed for exclusions.
 
 ## Guardrails
 

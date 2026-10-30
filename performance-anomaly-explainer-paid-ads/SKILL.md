@@ -5,7 +5,7 @@ description: Explains paid ads performance spikes and drops using baseline compa
 
 # Performance Anomaly Explainer - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -47,7 +47,7 @@ For daily CSVs, run `../scripts/anomaly_baseline.py` to compute the baseline, de
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Hypothesis | Evidence | Confidence | How to verify | Action |
 |---|---|---|---|---|
@@ -61,6 +61,8 @@ Name the exact exports or fields that would change the diagnosis, and which find
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: "CPA exploded yesterday." Yesterday: $95 CPA on 6 conversions, $570 spend. Trailing 28 days: mean CPA $61, but daily conversions average 9 with a standard deviation that puts 6 inside normal range; same-weekday (Tuesday) mean is $67.
 

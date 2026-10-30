@@ -59,16 +59,30 @@ Every skill is a self-contained `SKILL.md` with triggers, required inputs, analy
 
 ```bash
 git clone https://github.com/mardab96/paid-ads-claude-skills.git
-mkdir -p ~/.claude/skills
-cp -r paid-ads-claude-skills/*paid-ads* \
-      paid-ads-claude-skills/references \
-      paid-ads-claude-skills/scripts \
-      ~/.claude/skills/
+mkdir -p ~/.claude/skills/scripts
+mkdir -p ~/.claude/skills/references
+cp -r paid-ads-claude-skills/*paid-ads* ~/.claude/skills/
+cp paid-ads-claude-skills/references/paid-ads-output-standard.md \
+   paid-ads-claude-skills/references/paid-ads-principles.md \
+   ~/.claude/skills/references/
+cp paid-ads-claude-skills/scripts/anomaly_baseline.py \
+   paid-ads-claude-skills/scripts/experiment_significance.py \
+   paid-ads-claude-skills/scripts/ngram_terms.py \
+   paid-ads-claude-skills/scripts/wasted_spend_rank.py \
+   ~/.claude/skills/scripts/
 ```
+
+The four Python helpers are the only scripts the skills call. The skills read two references, `paid-ads-output-standard.md` and `paid-ads-principles.md`, so only those two are installed. `references/skill-design-principles.md` is guidance for people writing or editing skills in this pack. It stays in the cloned folder. The validator stays there too, so neither lands in your shared skills directory.
+
+**Upgrading from an earlier install.** This version renames `references/output-standard.md` to `references/paid-ads-output-standard.md`. Several packs in this series used the plain name, and a shared `~/.claude/skills/references/` kept whichever pack was installed last. The `cp` commands above add the new file and remove nothing, so an older `~/.claude/skills/references/output-standard.md` stays in place. Do not delete it blindly: it may belong to another pack or be your own edit. Other packs in this series (Landing Pages, LinkedIn, GTM, B2B, Marketing Workflows, Codex Sol) still ship their own `references/output-standard.md`, so keep that file if you use any of them.
+
+1. Hash the installed file: `shasum -a 256 ~/.claude/skills/references/output-standard.md`.
+2. Hash this pack's earlier copy from the repo history: `git -C paid-ads-claude-skills show $(git -C paid-ads-claude-skills rev-list -1 HEAD -- references/output-standard.md)~1:references/output-standard.md | shasum -a 256`.
+3. Same hash: it is this pack's earlier file and this pack no longer cites it, so you may delete it by hand. Different hash, or you edited it: keep it, or move it to a backup folder.
 
 ### Option B - Other Claude environments
 
-The skills are plain Markdown with YAML frontmatter. Paste the relevant `SKILL.md` into context when you want to use it.
+The skills are plain Markdown with YAML frontmatter. Paste the relevant `SKILL.md` into context when you want to use it. A skill that cites a file under `references/` or `scripts/` works best installed as a folder, so those files resolve; if you paste only the `SKILL.md`, paste the cited file too.
 
 ## Bring your data
 
@@ -118,9 +132,10 @@ The pack is built around a few paid ads rules that should not be softened:
 
 ## Quality checks
 
-Run the validator before publishing or pushing changes:
+Run the validator before publishing or pushing changes. Run it from inside the cloned folder; the install commands above do not copy it into `~/.claude/skills/`.
 
 ```bash
+cd paid-ads-claude-skills
 node scripts/validate-skills.mjs
 ```
 
@@ -153,8 +168,8 @@ Hard rule: if the skill lacks evidence, it must mark the finding as `hypothesis`
 ## Examples and references
 
 - Copy-paste prompts: [`examples/copy-paste-prompts.md`](examples/copy-paste-prompts.md)
-- Output standard: [`references/output-standard.md`](references/output-standard.md)
-- Skill design principles: [`references/skill-design-principles.md`](references/skill-design-principles.md)
+- Output standard: [`references/paid-ads-output-standard.md`](references/paid-ads-output-standard.md)
+- Skill design principles (contributors, cloned repo only): [`references/skill-design-principles.md`](references/skill-design-principles.md)
 - Paid ads principles: [`references/paid-ads-principles.md`](references/paid-ads-principles.md)
 
 ## License and attribution

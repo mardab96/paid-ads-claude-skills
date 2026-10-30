@@ -5,7 +5,7 @@ description: Audits paid ads account structure across Google Ads and Meta Ads to
 
 # Campaign Structure Debt Audit - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -39,7 +39,7 @@ Every threshold below is a starting heuristic, not a platform rule. Recalibrate 
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Campaign | Current role | Issue | Evidence | Proposed action | Risk |
 |---|---|---|---|---|---|
@@ -58,6 +58,19 @@ Name the exact exports or fields that would change the diagnosis, and which find
 ### Approval gates
 
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
+
+## Practical example
+
+Illustrative made-up account, not a real advertiser.
+
+Input: two Search campaigns with the same objective, overlapping keywords and the same funnel stage. Campaign A: 18 conversions in 30 days. Campaign B: 21. One experiment started 9 weeks ago with no recorded decision.
+
+| Finding | Evidence | Action |
+|---|---|---|
+| A and B are both under the ~30 floor | 18 and 21 conversions | merge candidate: 18 + 21 = 39 clears 30 |
+| Experiment older than 6 weeks with no decision | start date, 9 weeks | archive with its result stated, or set a decision date |
+
+Migration mechanics: carry both negative lists, keep audiences, expect a learning reset on the merged campaign, carry the combined budget, rename once. Two structural changes this week, no more, so the next read stays clean. Approval needed before any merge.
 
 ## Guardrails
 

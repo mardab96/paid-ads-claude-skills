@@ -5,7 +5,7 @@ description: Audits paid ads tracking and signal quality across Google Ads, Meta
 
 # Tracking and Signal Quality Audit - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -46,7 +46,7 @@ Verdict criteria:
 
 | Verdict | Criteria |
 |---|---|
-| Ready | Primary optimization event matches the business result, deduplication verified (not just configured), event volume feeds the bid strategy (~30 conv/30d Google, ~50 events/week Meta ad set [platform guidance]), click IDs survive the redirect chain |
+| Ready | Primary optimization event matches the business result, deduplication verified (not just configured), event volume fits the selected bid strategy (for example, ~30 conversions/30d for Google tCPA/tROAS; Google Max Conversions/Max Value without a target may operate below that but is volatile; ~50 events/week for a Meta ad set [platform guidance]), and click IDs survive the redirect chain |
 | Needs review | One source only where two are expected, dedup configured but unverified, GA4-vs-platform divergence outside the expected band, or optimization event shallower than the business result |
 | High risk | Duplication confirmed or strongly suspected at material volume, click IDs stripped, conversions imported twice, or the optimized event does not represent value |
 
@@ -56,7 +56,7 @@ Verdict criteria:
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 ### Signal verdict
 
@@ -81,6 +81,8 @@ Name the exact exports or fields that would change the diagnosis, and which find
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: Google Ads shows 240 conversions in 30 days; GA4 shows 150 for the same action. Both a website tag and a CRM offline import are marked primary. Meta not in scope this run.
 

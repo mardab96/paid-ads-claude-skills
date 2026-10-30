@@ -5,7 +5,7 @@ description: Reviews product feed, catalog, and merchant diagnostics for paid ad
 
 # Product Feed and Catalog QA - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -40,7 +40,7 @@ Every threshold below is a starting heuristic, not a platform rule. Recalibrate 
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Product or issue | Platform | Evidence | Impact | Fix | Priority |
 |---|---|---|---|---|---|
@@ -52,6 +52,21 @@ Name the exact exports or fields that would change the diagnosis, and which find
 ### Approval gates
 
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
+
+## Practical example
+
+Illustrative made-up account, not a real advertiser.
+
+Input: feed of 2,000 SKUs. 14 disapproved SKUs carry 7% of catalog revenue. 120 long-tail SKUs have warnings and carry 0.6% of revenue. 3 SKUs list $49 in the feed and $54 on the page. 46 SKUs lack the size attribute.
+
+| Issue | Revenue share | Priority | Fix |
+|---|---|---|---|
+| 14 disapproved SKUs | 7% | do_now | fix policy cause first |
+| Price mismatch, 3 SKUs | any | do_now | align feed to page price |
+| 46 SKUs missing size | not ranked | supplemental feed rule | one rule, not 46 edits |
+| 120 long-tail warnings | 0.6% | batch cleanup | monitor |
+
+Money order beats error count. 120 warnings are the biggest count and the lowest priority.
 
 ## Guardrails
 

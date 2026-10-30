@@ -16,14 +16,22 @@ Usage:
 
 Exit codes: 0 ok, 2 could not read input.
 """
-import argparse, csv, sys
+import argparse, csv, math, re, sys
 
 def num(v):
-    v = str(v or "").replace(",", "").replace("$", "").replace("%", "").strip()
+    text = str(v or "").replace("$", "").replace("%", "").strip()
+    if not text:
+        return None
+    text = re.sub(r"[^\d,.\-]", "", text)
+    if "," in text and "." in text:
+        text = text.replace(",", "") if text.rfind(".") > text.rfind(",") else text.replace(".", "").replace(",", ".")
+    elif "," in text:
+        text = text.replace(",", ".") if len(text.rsplit(",", 1)[1]) <= 2 else text.replace(",", "")
     try:
-        return float(v)
+        value = float(text)
     except ValueError:
-        return 0.0
+        return None
+    return value if math.isfinite(value) and value >= 0 else None
 
 def pick(header, cands):
     for h in header:
@@ -59,13 +67,13 @@ def main():
     c_clicks = pick(header, ["clicks"])
     c_conv = pick(header, ["conversions", "results", "leads", "purchases"])
     c_closed = pick(header, ["window_closed", "closed"])
-    if not c_name or not c_spend:
-        sys.exit(f"could not detect segment/spend columns. Header: {header}")
-    if not c_clicks or not c_conv:
-        print(f"WARNING: {'clicks' if not c_clicks else ''}{' and ' if not c_clicks and not c_conv else ''}"
-              f"{'conversions' if not c_conv else ''} column not detected - those values "
-              f"read as zero, which is a column-name miss, not an account fact. "
-              f"Header: {header}", file=sys.stderr)
+    if not c_name or not c_spend or not c_clicks or not c_conv:
+        sys.exit(
+            "could not detect segment, spend, clicks and conversions columns. "
+            f"Header: {header}"
+        )
+    if not 0 <= a.baseline_cvr <= 1:
+        sys.exit("--baseline-cvr must be a fraction from 0 through 1 (e.g. 0.02)")
 
     tiers = {"high": 0.0, "medium": 0.0}
     print(f"Rules: waste = spend >= {a.waste_multiple:.1f}x target CPA ({a.waste_multiple*a.target_cpa:.0f}) "
@@ -74,11 +82,19 @@ def main():
           f"[heuristics from the skill]\n")
     print("| Segment | Spend | Clicks | Conv | Expected conv | Class | Confidence |")
     print("|---|---:|---:|---:|---:|---|---|")
-    for r in sorted(rows, key=lambda r: -num(r.get(c_spend))):
-        name = r[c_name]
-        spend = num(r.get(c_spend))
-        clicks = num(r.get(c_clicks)) if c_clicks else 0.0
-        conv = num(r.get(c_conv)) if c_conv else 0.0
+    parsed_rows = []
+    for row_number, row in enumerate(rows, start=2):
+        name = row[c_name].strip()
+        if name.casefold() in {"total", "totals", "all campaigns", "account total"}:
+            continue
+        spend, clicks, conv = num(row.get(c_spend)), num(row.get(c_clicks)), num(row.get(c_conv))
+        if not name or spend is None or clicks is None or conv is None:
+            sys.exit(
+                f"row {row_number}: segment, spend, clicks or conversions is blank/invalid; "
+                "not read as zero"
+            )
+        parsed_rows.append((name, spend, clicks, conv, row))
+    for name, spend, clicks, conv, r in sorted(parsed_rows, key=lambda row: -row[1]):
         closed = a.assume_closed or (c_closed and str(r.get(c_closed, "")).strip().lower() in ("yes", "true", "1"))
         expected = clicks * a.baseline_cvr
         if conv == 0:
@@ -94,6 +110,7 @@ def main():
                 cls, conf = "needs_data (below spend floor)", "-"
         elif conv >= 5 and spend / conv > 2 * a.target_cpa:
             cls, conf = "weak segment - deep-dive before cutting", "medium"
+            tiers["medium"] += spend
         else:
             cls, conf = "not waste at these rules", "-"
         print(f"| {name} | {spend:,.0f} | {clicks:,.0f} | {conv:,.0f} | {expected:,.1f} | {cls} | {conf} |")

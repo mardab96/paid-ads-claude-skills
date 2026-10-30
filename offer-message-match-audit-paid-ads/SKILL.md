@@ -5,7 +5,7 @@ description: Checks whether paid ads, landing pages, lead forms, emails, and sal
 
 # Offer and Message Match Audit - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -38,7 +38,7 @@ Every threshold below is a starting heuristic, not a platform rule. Recalibrate 
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Funnel step | Current message | Mismatch | Risk | Fix |
 |---|---|---|---|---|
@@ -50,6 +50,21 @@ Name the exact exports or fields that would change the diagnosis, and which find
 ### Approval gates
 
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
+
+## Practical example
+
+Illustrative made-up account, not a real advertiser.
+
+Input: ad says "Free shipping over $50, 30-day returns, ships same day". Page above the fold says "Free shipping over $75". Footer says "14-day returns". Ad voice is playful, page voice is formal.
+
+| Mismatch | Type | On primary path | Owner surface | Fix |
+|---|---|---|---|---|
+| $50 vs $75 free shipping | contradiction | yes | approval_needed | confirm the actual shipping policy, then assign one owner surface to align the other |
+| "Ships same day" absent above the fold | omission | yes | landing page | add it near the buy button if true |
+| 30 vs 14 day returns | contradiction | footer only | landing page | minor, fix with the policy page |
+| Playful vs formal voice | tone drift | n/a | note only | none |
+
+Overpromise flag: "ships same day" has no proof on the page. List it even if it is true.
 
 ## Guardrails
 

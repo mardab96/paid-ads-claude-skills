@@ -5,7 +5,7 @@ description: Finds paid ads spend that is unlikely to create business value acro
 
 # Wasted Spend Finder - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -18,6 +18,8 @@ The user wants to find where money is leaking.
 - Business conversion definition.
 - Lead quality or sales notes if available.
 - Time window.
+- Target CPA (or equivalent business target) and account baseline conversion
+  rate. Without either, the corresponding waste test is `needs_data`.
 
 ## Analysis workflow
 
@@ -45,7 +47,7 @@ For long exports, run `../scripts/wasted_spend_rank.py` to apply these rules det
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Segment | Spend | Result | Waste type | Evidence | Confidence | Action |
 |---|---:|---|---|---|---|---|
@@ -57,6 +59,21 @@ Name the exact exports or fields that would change the diagnosis, and which find
 ### Approval gates
 
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
+
+## Practical example
+
+Illustrative made-up account, not a real advertiser.
+
+Input: target CPA $40, account baseline conversion rate 2%, conversion window 7 days, all windows closed.
+
+| Segment | Spend | Clicks | Expected conversions | Actual | Verdict |
+|---|---|---|---|---|---|
+| Placement X | $95 | 160 | 3.2 | 0 | waste candidate, high confidence |
+| Placement Y | $120 | 40 | 0.8 | 0 | needs_data, under 3 expected |
+| Audience Z | $540 | 90 | 1.8 | 6 | weak: CPA $90 above 2x target, route to a deep-dive |
+| Region W | $210 | 100 | 2.0 | 0 | needs_data: conversion tag gap |
+
+Reclaim estimate: $95, high confidence only. Medium confidence is $0 here. Do not present a combined number as savings.
 
 ## Guardrails
 

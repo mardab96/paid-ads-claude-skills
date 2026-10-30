@@ -3,6 +3,24 @@
 All notable changes to this pack are documented here. Format follows Keep a
 Changelog, loosely.
 
+## [1.3.1] - 2026-10-29
+
+### Changed
+- `creative-fatigue-angle-review-paid-ads`: a tired winner now gets a replacement hook or angle brief right away. The 14-day persistence threshold decides only the `Replace` label and is marked as a heuristic. The practical example says the same.
+
+## [1.3.0] - 2026-10-12
+
+Refresh.
+
+### Changed
+- 15 skills that had a one-line example now have a labelled illustrative example (made-up account). The `experiment-readout` numbers were checked with `scripts/experiment_significance.py`.
+- Install block copies only what skills cite: `references/paid-ads-output-standard.md` and `references/paid-ads-principles.md`. `skill-design-principles.md` is contributor guidance and stays in the cloned repo.
+- Paste note added for skills that cite `references/` or `scripts/`.
+- No `AGENTS.md` or helper test files are copied into `~/.claude/skills`.
+- Helper readers now stop on missing or malformed export metrics, preserve locale-aware numeric inputs, distinguish constant-baseline changes from normal variance, and state limits on experiment and waste classifications.
+- Experiment helper now shows zero-control relative lift as undefined with an absolute percentage-point difference, prints tiny p-values as bounds, and labels its conversion floors as operating gates rather than power evidence.
+- Renamed (owner approved 2026-10-13): `references/output-standard.md` is now `references/paid-ads-output-standard.md`, because other packs ship a file with the old name and a shared install overwrote one with another. Skills, the validator and README cite the new name; the wording is unchanged. Upgrading: before deleting an `output-standard.md` already in `~/.claude/skills/references/`, check which pack it came from (compare with each cloned pack, for example with `shasum`). Nothing here deletes it for you.
+
 ## [1.2.0] - 2026-08-03
 
 ### Added

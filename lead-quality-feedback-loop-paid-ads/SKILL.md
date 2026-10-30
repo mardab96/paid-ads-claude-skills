@@ -5,7 +5,7 @@ description: Connects paid ads platform leads to CRM, sales, call, or qualificat
 
 # Lead Quality Feedback Loop - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -41,7 +41,7 @@ Every threshold below is a starting heuristic, not a platform rule. Recalibrate 
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Lead issue | Evidence | Likely source | Business impact | Fix | Confidence |
 |---|---|---|---|---|---|
@@ -56,12 +56,14 @@ List what needs a human yes before anything moves: budget changes, pauses, negat
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Input: 120 platform leads last month at $38 CPL. CRM shows 31 reached "qualified" (26%). Sales says "the leads are bad." Median first response time: 9 hours. Campaign B: 40 leads, 5 qualified (12.5%).
 
 | Lead issue | Evidence | Likely source | Business impact | Fix | Confidence |
 |---|---|---|---|---|---|
 | 9h median response confounds every quality read | CRM timestamps | follow-up | qual rate under-measured account-wide | response SLA before any targeting change | high |
-| Campaign B qual rate half the account average | 40 leads, 30+ floor met | form/offer on B | ~$1,500/mo at half value | add one qualifying question to B's form (cheapest untried rung) | medium |
+| Campaign B qualification rate is 12.5% versus the account's 25.8% (48% of account rate) | 40 leads, 30+ floor met | form/offer on B | 40 leads at 12.5%; revenue impact needs qualified-lead value data | add one qualifying question to B's form (cheapest untried rung) | medium |
 
 Feedback mechanism named per the rules: upload the CRM "qualified" stage weekly as an offline conversion mapped to the platform's secondary action; revisit optimization event depth only after 60 days of upload history. "Sales says leads are bad" alone changed nothing - the two numeric findings did.
 

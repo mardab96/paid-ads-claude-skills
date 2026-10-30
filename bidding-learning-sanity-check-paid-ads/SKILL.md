@@ -5,7 +5,7 @@ description: Reviews bid strategy, learning status, conversion volume, budget, o
 
 # Bidding and Learning Sanity Check - Paid Ads
 
-When you need the shared quality bar, use `../references/output-standard.md` and `../references/paid-ads-principles.md` if they are available.
+When you need the shared quality bar, use `../references/paid-ads-output-standard.md` and `../references/paid-ads-principles.md` if they are available.
 
 ## Use this skill when
 
@@ -55,7 +55,7 @@ Target sanity:
 
 ## Output format
 
-Owner-decision labels in output tables use the shared enum from `../references/output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
+Owner-decision labels in output tables use the shared enum from `../references/paid-ads-output-standard.md`: `do_now / test / investigate / monitor / ignore / approval_needed`. Evidence labels use `export / screenshot / url / notes / hypothesis / needs_data`.
 
 | Campaign | Current setup | Issue | Evidence | Recommendation | Risk |
 |---|---|---|---|---|---|
@@ -67,6 +67,20 @@ Name the exact exports or fields that would change the diagnosis, and which find
 ### Approval gates
 
 List what needs a human yes before anything moves: budget changes, pauses, negative lists, tracking edits, page changes. Nothing in this output is an instruction to execute.
+
+## Practical example
+
+Illustrative made-up account, not a real advertiser.
+
+Input: one Google tCPA campaign. Target CPA $40, trailing 30-day actual CPA $52, 22 conversions in 30 days, daily budget not limited. Target lowered 4 days ago. Conversion delay is about 7 days.
+
+| Check | Evidence | Verdict |
+|---|---|---|
+| Volume vs setup | 22 conversions in 30 days, under the ~30 floor for tCPA | under-fed |
+| Target sanity | $40 is 23% below the $52 actual, past the 15-20% flag | starvation risk |
+| Recent change | target edit 4 days ago, inside the 7-day conversion delay | results not readable yet |
+
+Recommendation: hold. Do not judge the campaign for 3 more days. If CPA still sits near $52 afterwards, set the target near the actual or merge with a sibling campaign to clear the volume floor. Approval needed for the target edit.
 
 ## Guardrails
 
