@@ -3,6 +3,11 @@
 All notable changes to this pack are documented here. Format follows Keep a
 Changelog, loosely.
 
+## [1.3.2] - 2026-12-23
+
+### Fixed
+- `bidding-learning-sanity-check-paid-ads` and `campaign-structure-debt-audit-paid-ads` treated Google Ads and Meta the same on learning. They now say what each platform says. On Google Ads, budget and target changes do not trigger the Learning status, and it never lasts more than 7 days ([Google](https://support.google.com/google-ads/answer/13020501)). On Meta, a significant edit restarts the learning phase ([Meta](https://www.facebook.com/business/help/316478108955072)).
+
 ## [1.3.1] - 2026-10-29
 
 ### Changed

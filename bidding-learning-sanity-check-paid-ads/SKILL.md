@@ -49,7 +49,7 @@ Strategy-vs-volume reference table:
 Target sanity:
 
 - Target too tight: a tCPA / tROAS target more than 15-20% better than the trailing 30-day actual is a starvation flag [heuristic] - recommend stepping the target toward actual, not a strategy change.
-- Target moves count as changes: more than one target change per 2 weeks per campaign keeps resetting learning [heuristic].
+- Target moves count as changes: make at most one target change per 2 weeks per campaign [heuristic]. On Google Ads, a target change does not trigger the Learning status, but results still need time to settle. On Meta, a change to a cost per result goal or ROAS goal can restart the learning phase, depending on its size [platform guidance].
 - Under-fed setups get one of two fixes, in this order: broaden the optimization event (shallower but cleaner volume), or consolidate campaigns so conversions pool. Strategy change is the last resort.
 - Recent-change quarantine: no verdict on stability within one conversion-delay window of a bid strategy, target, or budget change over 20%.
 
@@ -85,5 +85,5 @@ Recommendation: hold. Do not judge the campaign for 3 more days. If CPA still si
 ## Guardrails
 
 - Do not recommend bid changes before checking signal quality.
-- Do not recommend frequent changes that reset learning.
+- Do not recommend frequent changes. They make results hard to read, and on Meta a significant edit restarts the learning phase.
 - Do not assume automation is bad because performance is unstable.
