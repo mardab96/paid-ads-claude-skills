@@ -1,5 +1,7 @@
 # 20 Claude Skills for Paid Ads
 
+Full guide: [20 Claude Skills for Paid Ads](https://adlume.co/blog/20-claude-skills-for-paid-ads/) on the AdLume blog.
+
 A pack of 20 practical Claude Skills for paid ads operators, founders, and lean growth teams working across Google Ads, Meta Ads, landing pages, tracking, and weekly performance decisions.
 
 Every skill carries a `Decision rules` section with unit-carrying thresholds (each labeled as a starting heuristic to recalibrate per account), and every output ends with `Missing data` and `Approval gates` sections using the shared output standard. Four number-heavy jobs ship deterministic helpers in `scripts/` (anomaly baselines, experiment significance, wasted-spend ranking, search-term n-grams), so the arithmetic on long exports is computed, not eyeballed. `examples/copy-paste-prompts.md` has a ready starting prompt for all 20 skills.
