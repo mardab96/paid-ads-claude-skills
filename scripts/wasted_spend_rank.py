@@ -30,11 +30,15 @@ def is_total_row(row, name_col=None):
             return True
     return False
 
-def num(v):
+def num(v, whole=False):
     text = str(v or "").replace("$", "").replace("%", "").strip()
     if not text:
         return None
-    text = re.sub(r"[^\d,.\-]", "", text)
+    # Drop spaces and a currency mark at either end. Any other mark stays, so
+    # the cell is refused instead of read as a different number.
+    text = re.sub(r"^(?:[^\W\d_]+\.|[^\d.,()\-−])+|[^\d.,()\-−]+\.?$|[\s'’]", "", text)
+    if whole and re.fullmatch(r"[1-9]\d{0,2}(\.\d{3})+", text):
+        return None  # 1.234 clicks means 1234, not one and a bit
     if "," in text and "." in text:
         text = text.replace(",", "") if text.rfind(".") > text.rfind(",") else text.replace(".", "").replace(",", ".")
     elif "," in text:
@@ -99,7 +103,7 @@ def main():
         if is_total_row(row, c_name):
             continue
         name = row[c_name].strip()
-        spend, clicks, conv = num(row.get(c_spend)), num(row.get(c_clicks)), num(row.get(c_conv))
+        spend, clicks, conv = num(row.get(c_spend)), num(row.get(c_clicks), whole=True), num(row.get(c_conv))
         if not name or spend is None or clicks is None or conv is None:
             sys.exit(
                 f"row {row_number}: segment, spend, clicks or conversions is blank/invalid; "

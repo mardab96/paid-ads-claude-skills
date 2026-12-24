@@ -13,7 +13,7 @@ Usage:
 
 Exit codes: 0 ok, 2 could not read input.
 """
-import argparse, csv, math, sys
+import argparse, csv, math, re, sys
 from datetime import datetime
 
 TOTAL_LABELS = {"total", "totals", "grand total", "account total", "all campaigns"}
@@ -28,10 +28,15 @@ def is_total_row(row, name_col=None):
             return True
     return False
 
-def num(v):
-    v = str(v or "").replace(",", "").replace("$", "").replace("%", "").strip()
+def num(v, whole=False):
+    v = str(v or "").replace("$", "").replace("%", "").strip()
+    # 1.234,56 and 12,50 use a decimal comma; dropping it would change the amount.
+    if re.search(r"\..*,|,(?!\d{3}(?!\d))[^,]*$", v):
+        return None
+    if whole and re.fullmatch(r"[1-9]\d{0,2}(\.\d{3})+", v):
+        return None  # 1.234 clicks means 1234, not one and a bit
     try:
-        value = float(v)
+        value = float(v.replace(",", ""))
     except ValueError:
         return None
     return value if math.isfinite(value) else None
@@ -114,7 +119,7 @@ def main():
             sys.exit(f"row {row_number}: invalid date {r[c_date]!r}")
         day = daily.setdefault(d.date(), {})
         for key, col in metric_cols.items():
-            value = num(r.get(col))
+            value = num(r.get(col), whole=key == "clicks")
             if value is None:
                 sys.exit(
                     f"row {row_number}: {key} is blank or non-numeric; "

@@ -3,6 +3,12 @@
 All notable changes to this pack are documented here. Format follows Keep a
 Changelog, loosely.
 
+## [1.3.4] - 2026-12-24
+
+### Fixed
+- `wasted_spend_rank.py`, `ngram_terms.py` and `anomaly_baseline.py` now stop instead of guessing when clicks have a dot between thousands, such as `1.234`, or a number has an Arabic decimal mark. Before, they read 1.234 clicks instead of 1234.
+- `anomaly_baseline.py` also stops on a decimal comma, such as `12,50`. Before, it was read as 1250. Export your file with a decimal point.
+
 ## [1.3.3] - 2026-12-24
 
 ### Fixed
