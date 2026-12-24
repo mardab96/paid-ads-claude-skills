@@ -18,6 +18,18 @@ Exit codes: 0 ok, 2 could not read input.
 """
 import argparse, csv, math, re, sys
 
+TOTAL_LABELS = {"total", "totals", "grand total", "account total", "all campaigns"}
+
+def is_total_row(row, name_col=None):
+    """True for an export's own totals line, such as "Total: Search terms".
+    Counting it next to the rows it sums would double every figure."""
+    for cell in (next(iter(row.values()), ""), row.get(name_col)):
+        label = str(cell or "").strip().casefold()
+        if label in TOTAL_LABELS or label.startswith(("total:", "total of ")):
+            print(f"NOTE: totals row left out: {cell}", file=sys.stderr)
+            return True
+    return False
+
 def num(v):
     text = str(v or "").replace("$", "").replace("%", "").strip()
     if not text:
@@ -84,9 +96,9 @@ def main():
     print("|---|---:|---:|---:|---:|---|---|")
     parsed_rows = []
     for row_number, row in enumerate(rows, start=2):
-        name = row[c_name].strip()
-        if name.casefold() in {"total", "totals", "all campaigns", "account total"}:
+        if is_total_row(row, c_name):
             continue
+        name = row[c_name].strip()
         spend, clicks, conv = num(row.get(c_spend)), num(row.get(c_clicks)), num(row.get(c_conv))
         if not name or spend is None or clicks is None or conv is None:
             sys.exit(

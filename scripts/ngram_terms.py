@@ -16,6 +16,18 @@ Exit codes: 0 ok, 2 could not read input.
 import argparse, csv, math, re, sys
 from collections import defaultdict
 
+TOTAL_LABELS = {"total", "totals", "grand total", "account total", "all campaigns"}
+
+def is_total_row(row, name_col=None):
+    """True for an export's own totals line, such as "Total: Search terms".
+    Counting it next to the rows it sums would double every figure."""
+    for cell in (next(iter(row.values()), ""), row.get(name_col)):
+        label = str(cell or "").strip().casefold()
+        if label in TOTAL_LABELS or label.startswith(("total:", "total of ")):
+            print(f"NOTE: totals row left out: {cell}", file=sys.stderr)
+            return True
+    return False
+
 def num(v):
     text = str(v or "").replace("$", "").replace("%", "").strip()
     if not text:
@@ -71,6 +83,8 @@ def main():
 
     grams = defaultdict(lambda: {"cost": 0.0, "clicks": 0.0, "conv": 0.0, "terms": 0})
     for row_number, r in enumerate(rows, start=2):
+        if is_total_row(r, c_term):
+            continue
         term = str(r[c_term]).lower().strip()
         toks = [t for t in term.split() if t]
         cost, clicks, conv = num(r.get(c_cost)), num(r.get(c_clicks)), num(r.get(c_conv))

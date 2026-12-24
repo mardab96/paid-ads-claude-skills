@@ -3,6 +3,11 @@
 All notable changes to this pack are documented here. Format follows Keep a
 Changelog, loosely.
 
+## [1.3.3] - 2026-12-24
+
+### Fixed
+- `wasted_spend_rank.py`, `ngram_terms.py` and `anomaly_baseline.py` leave out the totals row that Google Ads adds to a download, such as `Total: Search terms`, and say so. Before, it was counted as one more search term or campaign, so the money to reclaim could come out more than twice too high.
+
 ## [1.3.2] - 2026-12-23
 
 ### Fixed
@@ -24,7 +29,7 @@ Refresh.
 - No `AGENTS.md` or helper test files are copied into `~/.claude/skills`.
 - Helper readers now stop on missing or malformed export metrics, preserve locale-aware numeric inputs, distinguish constant-baseline changes from normal variance, and state limits on experiment and waste classifications.
 - Experiment helper now shows zero-control relative lift as undefined with an absolute percentage-point difference, prints tiny p-values as bounds, and labels its conversion floors as operating gates rather than power evidence.
-- Renamed (owner approved 2026-10-13): `references/output-standard.md` is now `references/paid-ads-output-standard.md`, because other packs ship a file with the old name and a shared install overwrote one with another. Skills, the validator and README cite the new name; the wording is unchanged. Upgrading: before deleting an `output-standard.md` already in `~/.claude/skills/references/`, check which pack it came from (compare with each cloned pack, for example with `shasum`). Nothing here deletes it for you.
+- Renamed: `references/output-standard.md` is now `references/paid-ads-output-standard.md`, because other packs ship a file with the old name and a shared install overwrote one with another. Skills, the validator and README cite the new name; the wording is unchanged. Upgrading: before deleting an `output-standard.md` already in `~/.claude/skills/references/`, check which pack it came from (compare with each cloned pack, for example with `shasum`). Nothing here deletes it for you.
 
 ## [1.2.0] - 2026-08-03
 

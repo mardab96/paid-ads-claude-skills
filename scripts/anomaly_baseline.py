@@ -16,6 +16,18 @@ Exit codes: 0 ok, 2 could not read input.
 import argparse, csv, math, sys
 from datetime import datetime
 
+TOTAL_LABELS = {"total", "totals", "grand total", "account total", "all campaigns"}
+
+def is_total_row(row, name_col=None):
+    """True for an export's own totals line, such as "Total: Campaigns".
+    Counting it next to the rows it sums would double every figure."""
+    for cell in (next(iter(row.values()), ""), row.get(name_col)):
+        label = str(cell or "").strip().casefold()
+        if label in TOTAL_LABELS or label.startswith(("total:", "total of ")):
+            print(f"NOTE: totals row left out: {cell}", file=sys.stderr)
+            return True
+    return False
+
 def num(v):
     v = str(v or "").replace(",", "").replace("$", "").replace("%", "").strip()
     try:
@@ -89,8 +101,11 @@ def main():
             "missing required metric column(s): " + ", ".join(sorted(missing_metrics))
         )
 
+    c_name = pick(header, ["campaign", "ad set", "ad group", "name"])
     daily = {}
     for row_number, r in enumerate(rows, start=2):
+        if is_total_row(r, c_name):
+            continue
         try:
             d = parse_date(r[c_date])
         except ValueError as exc:
